@@ -1,0 +1,44 @@
+1. Phạm vi hệ thống
+•	In-scope: Xử lý tài liệu định dạng PDF và DOCX. Các tính năng bao gồm tóm tắt tài liệu, sinh câu hỏi và Flashcard từ văn bản, Chatbot hỏi đáp dựa trên nội dung tài liệu (RAG), tạo đề kiểm tra, giải bài tập, và học theo lộ trình học tập.
+•	Out-scope: Không bao gồm xử lý video và các tính năng mạng xã hội/diễn đàn phức tạp.
+________________________________________
+2. Các chức năng của hệ thống
+3.1. Upload và xử lý tài liệu học tập
+•	Mô tả: Chuyển tài liệu học tập thô (PDF, DOCX) thành dữ liệu có cấu trúc và embedding ngữ nghĩa, sẵn sàng cho các chức năng AI (tóm tắt, flashcards, RAG, tạo đề).
+•	Luồng xử lý: * Hệ thống tiến hành trích xuất văn bản, chuẩn hóa nội dung, chia nhỏ văn bản (chunking), và sinh embedding.
+o	Lưu văn bản và metadata vào CSDL; lưu Embedding vào Vector Database.
+o	Hiển thị các tùy chọn xử lý tiếp theo: Tóm tắt (mặc định), lộ trình học tập, flashcard, đề ôn tập, hỏi đáp AI.
+•	Kỹ thuật: Semantic embedding, Chunking, Vector database, RAG preparation.
+3.2. Tóm tắt nội dung tài liệu
+•	Mô tả: Tự động tạo bản tóm tắt nội dung chính của tài liệu học tập. Chức năng áp dụng mô hình Human-in-the-Loop, cho phép người dùng xác nhận hoặc chỉnh sửa cấu trúc tóm tắt trước khi tạo nội dung cuối.
+•	Luồng xử lý: Hệ thống phân tích tài liệu và lập kế hoạch tóm tắt (Outline) gồm các ý chính và cấu trúc. Người dùng xác nhận hoặc chỉnh sửa outline này. Cuối cùng, AI sinh nội dung tóm tắt dựa trên outline đã xác nhận và lưu kết quả.
+•	Kỹ thuật: AI Planning + Outline Generation, Human-in-the-Loop, Abstractive summarization. (Sử dụng LangChain.js và LLM GPT-3.5 ).
+3.3. Lộ trình học tập
+•	Mô tả: Hệ thống tự động tạo ra một lộ trình học có cấu trúc (theo giai đoạn và bài học) từ nội dung tài liệu, thiết kế theo mô hình Human-in-the-Loop.
+•	Luồng xử lý: Hệ thống phân tích nội dung để xác định các chủ đề, khái niệm. Đề xuất outline gồm các giai đoạn học tập, thứ tự kiến thức và mức độ tiếp cận. Người dùng xem xét, chỉnh sửa hoặc xác nhận mục tiêu cá nhân. Hệ thống sinh lộ trình chi tiết và lưu trữ.
+•	Kỹ thuật: Curriculum Generation, Prompt theo Bloom's Taxonomy, Human-in-the-loop.
+3.4. Sinh Flashcards học tập
+•	Mô tả: Tự động tạo ra các thẻ học dưới dạng câu hỏi – trả lời (Q&A) từ tài liệu. Cũng sử dụng mô hình Human-in-the-Loop để người dùng điều chỉnh cấu trúc.
+•	Luồng xử lý: Hệ thống đề xuất outline flashcards bao gồm các chủ đề kiến thức, số lượng flashcards và mức độ nhận thức của câu hỏi. Người dùng chỉnh sửa/xác nhận. AI sinh các flashcards hoàn chỉnh dạng Q&A, lưu trữ và hiển thị.
+•	Kỹ thuật: Automatic Question Generation, Prompt phân cấp độ nhận thức.
+3.5. Tạo đề ôn tập tự động
+•	Mô tả: Tự động sinh ra một bộ câu hỏi ôn tập (trắc nghiệm và/hoặc tự luận) từ tài liệu, cho phép người dùng tham gia xác nhận qua mô hình Human-in-the-Loop.
+•	Luồng xử lý: Hệ thống phân tích phạm vi kiến thức. Đề xuất outline gồm loại câu hỏi, số lượng, và độ khó. Sau khi người dùng xác nhận outline, hệ thống sinh ra đề hoàn chỉnh, lưu trữ và cho phép người dùng làm bài.
+•	Kỹ thuật/Công nghệ: Sử dụng GPT-3.5 hoặc Gemini, áp dụng Automatic Question Generation.
+3.6. Hỏi đáp với AI
+•	Mô tả: Trả lời câu hỏi dựa trên ngữ cảnh trích xuất từ chính tài liệu của người dùng, thay vì trả lời theo kiến thức chung. Được xây dựng dựa trên mô hình RAG để giảm hiện tượng suy diễn sai.
+•	Luồng xử lý: Người dùng nhập câu hỏi. Hệ thống sinh embedding cho câu hỏi và truy vấn Vector Database để lấy ra các đoạn nội dung liên quan. Kết hợp các đoạn nội dung này với câu hỏi và gửi tới mô hình ngôn ngữ để sinh câu trả lời. Lưu lại lịch sử hội thoại.
+•	Kỹ thuật/Công nghệ: Vector database ChromaDB; LLM gồm GPT-3.5, Gemini, hoặc Llama. Kỹ thuật Retrieval-Augmented Generation (RAG), Conversation Memory, Context Grounding.
+3.7. Sinh đề kiểm tra dựa trên ma trận đề
+•	Mô tả: Tự động tạo ra một đề kiểm tra hoàn chỉnh dựa trên ma trận đề do người dùng lựa chọn hoặc xây dựng.
+•	Luồng xử lý: Người dùng chọn/tạo ma trận đề và chọn nguồn tài liệu. Hệ thống phân tích cấu trúc ma trận (chủ đề, mức độ nhận thức, số lượng câu hỏi). AI sinh câu hỏi cho từng ô ma trận theo ràng buộc, tổng hợp lại thành đề hoàn chỉnh, lưu trữ và cho phép tải file PDF.
+•	Kỹ thuật: Blueprint-based Test Generation và Rule-based + LLM Hybrid.
+3.8. Giải bài tập
+•	Mô tả: Hỗ trợ giải bài tập ở nhiều lĩnh vực, sinh ra lời giải chi tiết theo từng bước, đóng vai trò như một trợ giảng AI.
+•	Luồng xử lý: Dựa trên phân loại bài tập (Toán học, Lập trình, Logic/Tổng quát), hệ thống áp dụng kỹ thuật tư duy phù hợp (ví dụ: Mathematical Reasoning, PAL, Logical Reasoning) để sinh lời giải từng bước. Backend nhận kết quả và hiển thị lời giải rõ ràng cho người dùng.
+•	Kỹ thuật: Chain-of-Thought Prompting và Explainable AI (XAI) ở mức ứng dụng.
+3.9. Học bài
+•	Mô tả: Học nội dung theo lộ trình/đề ôn tập đã được hệ thống sinh ra.
+•	Luồng xử lý: Người dùng chọn lộ trình, xem danh sách và chọn bài học. Trong lúc học, người dùng có thể đánh dấu bài học đã hoàn thành. Hệ thống ghi nhận trạng thái và cập nhật tiến độ học tập tổng thể.
+•	Kỹ thuật: Progress Tracking, State Management, Result Tracking, Basic Assessment Logic.
+

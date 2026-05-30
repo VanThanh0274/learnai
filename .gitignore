@@ -1,0 +1,43 @@
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Dependency directories
+node_modules/
+jspm_packages/
+venv/
+.venv/
+env/
+ENV/
+
+# Build outputs
+dist/
+build/
+out/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project specific
+chroma_data/
+__pycache__/
+*.pyc
+db.sqlite3
+uploads/
+test_doc.pdf
+*.txt.bak
+history.txt

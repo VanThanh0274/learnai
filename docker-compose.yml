@@ -1,0 +1,88 @@
+version: "3.9"
+
+# ────────────────────────────────────────────────
+#  LearnAI — Docker Compose Stack
+#  Dịch vụ: mongodb | backend (FastAPI) | frontend (Nginx)
+# ────────────────────────────────────────────────
+
+services:
+
+  # ─── MongoDB ──────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: learnai_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_DB_NAME:-learnai}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - learnai_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ─── Backend (FastAPI) ────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: learnai_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override MongoDB URI to use Docker service name
+      MONGODB_URI: mongodb://mongodb:27017
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_uploads:/app/uploads
+      - chroma_data:/app/chroma_data
+    networks:
+      - learnai_net
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ─── Frontend (React + Nginx) ─────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # API URL gọi từ trình duyệt — trỏ về backend qua port 8000
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    container_name: learnai_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    networks:
+      - learnai_net
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# ─── Networks ─────────────────────────────────
+networks:
+  learnai_net:
+    driver: bridge
+
+# ─── Volumes ──────────────────────────────────
+volumes:
+  mongodb_data:
+    driver: local
+  backend_uploads:
+    driver: local
+  chroma_data:
+    driver: local

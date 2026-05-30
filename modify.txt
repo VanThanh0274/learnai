@@ -1,0 +1,14 @@
+1. Phần lộ trình (mình sẽ gọi 1 lộ trình là 1 khoá học, các bài bên trong là bài học):
+- Khi tạo mới sẽ hiển thị popup bao gồm các trường sau: Tên khoá học (bắt buộc), Mô tả khoá học (bắt buộc), Chọn/Tải tài liệu (optional), đây là các yếu tố cần khi tạo lên 1 khoá học nè
+2. Flash cards cho phép tạo bằng (khoá học hoặc tài liệu)
+3/ Phần ôn tập di chuyển đến 1 mục cuối của khoá học, Mỗi khoá học sẽ có 1 đề ôn tập
+4/ Đề kiểm tra có thể tạo bằng (khoá học / tài liệu)
+5/ Hỏi đáp AI có 3 entry point:( các đoạn chat đều lưu lịch sử hội thoại nhé)
+- từ phần tài liệu điều hướng đến chat AI có gắn tài liệu vào đoạn chat (như hiện tại http://localhost:5173/chat), kiểu khi bấm vào tài liệu và bấm chat AI sẽ trỏ đến đây và chọn đúng tài liệu đó như hiện tại
+- bổ sung thêm trong phần bài học của khoá học: hỏi đáp liên quan đến nội dung bài học đó (vẫn gắn tài liệu vào đoạn chat nếu khoá học đó được tạo từ tài liệu) -> lưu lịch sử đoạn hội thoại trong chat AI.
+- Chat AI nằm ở 1 tab chat riêng (như hiện tại http://localhost:5173/chat): quản lý theo đoạn hội thoại.
+6/ Chat với tài liệu sẽ quản lý theo đoạn chat/ hội thoại, mục này đã được đề cập trước, hiện tại chưa đổi tên cuộc hội thoại được và chưa chat nhiều tài liệu được ( tối đa 3 tài liệu)
+7. Các nội dung gen bởi AI hiện đang khó theo dõi (ko chia heading, spacing ít) 
+-> Mong muốn: Format rõ ràng hơn: Chia Heading, spacing giữa các đoạn, bảng biểu, ..., nghiên cứu kĩ phần này nhé
+8/ bỏ cột mức độ và thời gian khi tạo lộ trình học, khi bấm xe chi tiết, listing các bài học trong khoá học thì bỏ bỏ badge loại bài học đi
+9/ tạo đề thi cho phép đặt tên đề

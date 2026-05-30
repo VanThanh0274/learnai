@@ -1,0 +1,11 @@
+ tính năng chính của hệ thống:
+- Upload tài liệu học
+- Tóm tắt nội dung và sinh flashcards
+- Tạo đề ôn tập tự động
+- Sinh đề kiểm tra dựa trên ma trận đề
+- Hỏi đáp với AI
+- Giải bài tập
+- Dashboard quản lý: tài liệu, đề, và đoạn hội thoạ
+- về cơ bản thì chức năng này em muốn xây dựng theo kiểu người dùng tạo 1 ma trận đề mới (ví dụ 4 mức độ câu hỏi Nhận biết - Thông hiểu - Vận dụng - Vận dụng cao, mỗi đề sẽ có bao nhiêu câu nhận biết, bao nhiêu câo thông hiểu ...)
+user tạo ma trận còn AI tạo đề (Gemini)
+- sẽ có 2 option chính: có thể chọn sinh từ tài liệu hoặc ghi từ khoá, nội dung đề để sinh ( nói chung là mô tả, là ma trận đề á)
